@@ -10,6 +10,14 @@ def calculate_average(scores):
         return 0
     return sum(scores) / len(scores)
 
+def find_min(scores):
+    """find minimum score."""
+    return min(scores)
+
+def find_max(scores):
+    """find maximum score."""
+    return max(scores)
+
 if __name__ == "__main__":
     print("=== Array Scores Processor (main branch) ===")
     try:
@@ -17,7 +25,7 @@ if __name__ == "__main__":
         if len(sys.argv) > 1:
             scores = []
             for x in sys.argv[1:]:
-                scores.append(int(x))   # converts to integer only
+                scores.append(int(x))   # convert to integer only
 
         # Case 2: Console input
         else:
@@ -25,16 +33,20 @@ if __name__ == "__main__":
             parts = raw_input_value.split()
             scores = []
             for x in parts:
-                scores.append(int(x))   # converts to integer only
+                scores.append(int(x))   # convert to integer only
 
         print("\n=== Program Parameters ===")
         print("Scores entered:", scores)
 
         total = calculate_sum(scores)
         avg = calculate_average(scores)
+        minimum = find_min(scores)
+        maximum = find_max(scores)
 
         print(f"\nSum of scores = {total}")
         print(f"Average of scores = {avg:.2f}")
+        print(f"Minimum score = {minimum}")
+        print(f"Maximum score = {maximum}")
 
     except ValueError:
         print("Invalid input! Please enter integer values only.")
